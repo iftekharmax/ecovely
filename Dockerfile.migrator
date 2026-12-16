@@ -1,0 +1,17 @@
+# One-off private migration job image for Ecovely (no public HTTP port exposed)
+FROM node:22-alpine
+
+RUN apk add --no-cache postgresql17-client
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --ignore-scripts
+
+COPY scripts/migration-runner.mjs ./scripts/migration-runner.mjs
+COPY supabase/ ./supabase/
+
+RUN mkdir -p /backups
+
+ENTRYPOINT ["node", "scripts/migration-runner.mjs"]
+CMD ["status"]

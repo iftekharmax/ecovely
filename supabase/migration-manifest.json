@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "historyTable": "private._ecovely_migrations",
+  "superseded": [
+    {
+      "file": "20260708224951_cb3daa7f-5dea-4f6c-a5bb-dc453a937e44.sql",
+      "sha256": "550579723fb91f58f1c6336f03ab3b91355eb588b687727c9b8091d5d3389d5e",
+      "reason": "Squashed into 20260709194413_d770cb01-a707-4486-92a9-a526168d8cad.sql"
+    },
+    {
+      "file": "20260708225029_379713b8-8caa-4d6d-8caa-d6d4c9f65ef2.sql",
+      "sha256": "4d22d10374a936dd3016df4b997f339d953e8bbe59a0a09c3ca86c004484cb6b",
+      "reason": "Squashed into 20260709194413_d770cb01-a707-4486-92a9-a526168d8cad.sql"
+    },
+    {
+      "file": "20260708230752_322100f8-3117-4856-ac85-733a10bea22e.sql",
+      "sha256": "7d779a3124340bb82704d351d58fe799441d0a75d837b4efacb450c4fd177930",
+      "reason": "Squashed into 20260709194413_d770cb01-a707-4486-92a9-a526168d8cad.sql"
+    },
+    {
+      "file": "20260708230837_b9d4042a-d7ca-4365-9408-33a6bdeca0c0.sql",
+      "sha256": "f1bc86bfff69b171d15e6cb8a5ec4765e7d0ede244a67afd3200c96daaf027c4",
+      "reason": "Squashed into 20260709194413_d770cb01-a707-4486-92a9-a526168d8cad.sql"
+    },
+    {
+      "file": "20260709005501_bf954126-da7c-4ae0-bd61-f6c0c3df14ba.sql",
+      "sha256": "833aed85fa46245afef66ae81a24ec893204fb0a7c3988bfc0d485520caa1a2d",
+      "reason": "Squashed into 20260709194413_d770cb01-a707-4486-92a9-a526168d8cad.sql"
+    },
+    {
+      "file": "20260709010912_1b9fa167-ea56-470a-85da-e24283b7dcf3.sql",
+      "sha256": "38e8bf849155f5600c9b4305fcaa0cc269c1905957ec18ede7884181163ce145",
+      "reason": "Squashed into 20260709194413_d770cb01-a707-4486-92a9-a526168d8cad.sql"
+    },
+    {
+      "file": "20260709013820_72224ba7-a92b-4d77-8999-60cdfd583204.sql",
+      "sha256": "7d6ad7e9e6c2eab75e7591f1601613d39ef5eac5cf64627d954d54341602f1a5",
+      "reason": "Squashed into 20260709194413_d770cb01-a707-4486-92a9-a526168d8cad.sql"
+    },
+    {
+      "file": "20260709024632_c26bfd6e-3d9e-4a15-9d20-79f10cdd4088.sql",
+      "sha256": "6a949b154d1db1c9ff1aca248bf21f4f8a225b2087ef846e28f62a7fca412d16",
+      "reason": "Squashed into 20260709194413_d770cb01-a707-4486-92a9-a526168d8cad.sql"
+    },
+    {
+      "file": "20260709125128_b2391324-fc64-442e-bd55-e791930ac2ef.sql",
+      "sha256": "57f7fb0021f481ceee42697534c338a94ac7ce8b221c9f4fbcbcd715d9e80156",
+      "reason": "Squashed into 20260709194413_d770cb01-a707-4486-92a9-a526168d8cad.sql"
+    },
+    {
+      "file": "20260709132305_ca4bc905-89fa-4b38-8907-456073a87801.sql",
+      "sha256": "c78c0e46ee1fe5096126e10dfcd1461dea3c5c7f5cdc955286b33da85992ebe0",
+      "reason": "Squashed into 20260709194413_d770cb01-a707-4486-92a9-a526168d8cad.sql"
+    }
+  ],
+  "migrations": [
+    {
+      "version": "20260709194413",
+      "file": "20260709194413_d770cb01-a707-4486-92a9-a526168d8cad.sql",
+      "sha256": "2b1d08ab41001ca4a671a5b475ed37a1daf7f679801d8d60fa630c9844ffe55a"
+    },
+    {
+      "version": "20260709200046",
+      "file": "20260709200046_35ea00ca-69ac-445b-9854-7e00371a1351.sql",
+      "sha256": "0fa2bf68f0f3fd97ceac8ad140a760f1c92a0bf7563995fd6779334b833b913d"
+    },
+    {
+      "version": "20260709201246",
+      "file": "20260709201246_1b0e6673-5d55-45cb-bc83-5553a1f8f9c3.sql",
+      "sha256": "afd94d05d5059d1124b827ea51ff878bad47ed04976d4f36581e8c0118675ab2"
+    },
+    {
+      "version": "20260709202332",
+      "file": "20260709202332_a7001da9-4889-488d-b9d1-a1d0d7cfacd1.sql",
+      "sha256": "763cde2483e99b42d01032d9da7cbff9df26cb3ce2e752ca87804aac9d53bf57"
+    },
+    {
+      "version": "20260709203340",
+      "file": "20260709203340_a3936a21-ad1d-4450-add8-f9412666682d.sql",
+      "sha256": "f72399644e2d4392807d2e3761ab39f6990182f41e7623be820617ce3de6fdfd"
+    },
+    {
+      "version": "20260709203412",
+      "file": "20260709203412_29ce2e6f-0b4e-437d-894f-23a8ecccda4c.sql",
+      "sha256": "ef7595a4fcdb0a5dd85701bad8f752d8871b78609aaf06339a122a767b9195c0"
+    },
+    {
+      "version": "20260709203431",
+      "file": "20260709203431_a5f65e52-533b-4f79-b5c4-b80e49169c8a.sql",
+      "sha256": "26fbf81f80143fb2f768d7c2fd7ab85397b1916f1fbaea57b98c6948402be5c7"
+    },
+    {
+      "version": "20260709203653",
+      "file": "20260709203653_e1b98bfa-6e21-4586-a7d1-77af1714fd1a.sql",
+      "sha256": "8cbde806356203f566042477485cff1af805bbe95f8ea91aa9091c16f4a70259"
+    },
+    {
+      "version": "20260709203924",
+      "file": "20260709203924_cba77d3e-92e7-4979-bd2f-4fbd7cca86c9.sql",
+      "sha256": "cc5ec51b913a7cb45bbf0867bf055bbfa965577dccbf96e0717d2f49ab9b29ab"
+    },
+    {
+      "version": "20260709210504",
+      "file": "20260709210504_40a0241b-5f3e-4322-898d-5dfdab6a284e.sql",
+      "sha256": "261c3b880168f36c0523d651a6904ef66f518b31b54a2c5e91508b7d1d5f4f96"
+    },
+    {
+      "version": "20260710014016",
+      "file": "20260710014016_7d09d927-208b-4742-99af-decdc7d5e065.sql",
+      "sha256": "4077d52cef54aea058af38bebd5734d573e943044f5847712463a9da6b19ce81"
+    },
+    {
+      "version": "20260710023911",
+      "file": "20260710023911_71363d0d-5b16-43e6-804a-e90a7b39cbe4.sql",
+      "sha256": "edc2c7d5e4f4498895c0c11ab29b39575dc2f2dc8114a0f68defd97a634862eb"
+    },
+    {
+      "version": "20260710025827",
+      "file": "20260710025827_0acacacc-0f46-46bd-b983-3215ed747ce7.sql",
+      "sha256": "cf09134cb7a4ecd75c983ec5082743788a4a864dcde277afd16a670c99003c8e"
+    },
+    {
+      "version": "20260710032431",
+      "file": "20260710032431_12ecfbdd-c06d-4de3-9cd7-1ccc9f0373a0.sql",
+      "sha256": "cbf4bc1d5755d4ab616a5c146c064548e1ab8fa579d22d3c90349fa3c5b84826"
+    },
+    {
+      "version": "20260710215435",
+      "file": "20260710215435_c6b5a96c-f5e2-4c60-86a5-c05f2d349a54.sql",
+      "sha256": "89de4ba7ddb076ca15fef2c99b22067cac57b98a5e6aa578afec3ef36f52de41"
+    },
+    {
+      "version": "20260710222139",
+      "file": "20260710222139_ff3e6bd2-be64-4c64-9ee6-be3ac4a978ee.sql",
+      "sha256": "97c51b6e833c39f78daea8cae7021d6f8c391d0f1e819f3c393d4e1cb71f762d"
+    },
+    {
+      "version": "20260710225509",
+      "file": "20260710225509_185571f0-43d0-47fe-8e97-8aa7b3a912be.sql",
+      "sha256": "28fad68117f7448da1a509f31b0e03d5d5db239aa65d9125af70931a1a955607"
+    },
+    {
+      "version": "20260710230338",
+      "file": "20260710230338_e5bb0be7-be1e-4736-b7cb-ba206926f233.sql",
+      "sha256": "1dc2dfdb768e8468736bf5ded6ee0d8b9b0df059fd70dbb56515b836c310a327"
+    },
+    {
+      "version": "20260710230421",
+      "file": "20260710230421_d11ef1ad-7521-47e6-817d-de3c2201b25b.sql",
+      "sha256": "19a488f56e71da57df97e926e2064f01321bd630fa7031e0e6ca4b085b40355c"
+    },
+    {
+      "version": "20260710230620",
+      "file": "20260710230620_f80dac4c-8db5-4424-ac00-4c52ab654928.sql",
+      "sha256": "5d5038617277afa8b62d2a943a0db333d32e88b2aadea944e4b72d80e8d64622"
+    },
+    {
+      "version": "20260710231046",
+      "file": "20260710231046_f9645fb2-7d1b-44ad-bf10-d8402136dc81.sql",
+      "sha256": "d6c99c3c7bff75456a7000deebe6ac2a4c84d1d907e718c67eabbe159caa6eed"
+    },
+    {
+      "version": "20260710231400",
+      "file": "20260710231400_98e19299-5404-43b7-ad40-76a3af628fa3.sql",
+      "sha256": "d97904eeadb79d2d1275d5b526e894aff334404bcccdafd5607a0f6c980352a7"
+    },
+    {
+      "version": "20260710231744",
+      "file": "20260710231744_806cd2d8-8f2c-4f4e-a87b-0992804caeaa.sql",
+      "sha256": "b89d3ed30b19e1b2a4ed8b2762f7c4786e3c1a70316329be2a57bbf47e86f5b1"
+    },
+    {
+      "version": "20260710232431",
+      "file": "20260710232431_c5dd8cb8-2df0-4a26-81cb-fe4769f62539.sql",
+      "sha256": "2b977bb916db4cfd1c3eb1b94b3f4af63b4904feef6630e715faef62589f0d5f"
+    },
+    {
+      "version": "20260710233045",
+      "file": "20260710233045_6c497a5a-55c4-4f90-9443-ddaa0ef4dfc4.sql",
+      "sha256": "c67df48388c427c0e74b67e4e156e0e49b29b9dcf9767ac3ae20123b8735374c"
+    },
+    {
+      "version": "20260711011546",
+      "file": "20260711011546_46c55940-e5c5-4eef-a9bf-7f72b78f0c53.sql",
+      "sha256": "a8659b473a64b0366d84332d2be6ec3ac632aeda3ff19df52da875ec0a4cbeb0"
+    },
+    {
+      "version": "20260711015846",
+      "file": "20260711015846_79754d9c-6510-42e1-abec-43606ab03154.sql",
+      "sha256": "9cea33d29a57aec2b8e1f4a85c64c2e9a6642a987ed731cd7fe82030e34aadb8"
+    }
+  ]
+}
