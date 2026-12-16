@@ -61,7 +61,7 @@ function ForgotPassword() {
             </form>
           )}
 
-          <Link to="/auth" className="mt-6 flex items-center justify-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+          <Link to="/login" className="mt-6 flex items-center justify-center gap-1 text-sm text-muted-foreground hover:text-foreground">
             <ArrowLeft className="h-3.5 w-3.5" /> Back to sign in
           </Link>
         </div>

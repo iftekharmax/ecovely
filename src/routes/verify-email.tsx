@@ -30,7 +30,7 @@ function VerifyEmail() {
       <div className="min-h-screen flex items-center justify-center px-4">
         <div className="text-center space-y-4">
           <p className="text-muted-foreground">No email to verify.</p>
-          <Link to="/auth" className="text-primary underline">Go to sign up</Link>
+          <Link to="/login" className="text-primary underline">Go to sign up</Link>
         </div>
       </div>
     );
@@ -100,7 +100,7 @@ function VerifyEmail() {
             <button type="button" onClick={onResend} disabled={resending} className="hover:text-foreground disabled:opacity-50">
               {resending ? "Resending…" : "Resend code"}
             </button>
-            <Link to="/auth" className="hover:text-foreground">Use a different email</Link>
+            <Link to="/login" className="hover:text-foreground">Use a different email</Link>
           </div>
         </div>
       </div>

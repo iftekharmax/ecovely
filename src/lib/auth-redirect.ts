@@ -2,7 +2,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 export async function getPostLoginPath(): Promise<string> {
   const { data } = await supabase.auth.getUser();
-  if (!data.user) return "/auth";
+  if (!data.user) return "/login";
   const { data: roles } = await supabase
     .from("user_roles")
     .select("role")

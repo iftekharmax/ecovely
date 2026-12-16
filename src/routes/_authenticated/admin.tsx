@@ -1,15 +1,15 @@
 // Admin layout — gates all /admin routes by role.
-import { createFileRoute, Outlet, redirect, Link, useRouterState } from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect, Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { LayoutDashboard, Package, ShoppingBag, Users, ArrowLeft, Carrot, LogOut, ChevronDown, PlusCircle, FolderTree, ListTree, Ruler, Tags, BadgeCheck, Truck, ShoppingCart, SlidersHorizontal, Undo2, Calculator, Receipt } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => ({ meta: [{ title: "Admin — Tokyohalal" }] }),
+  head: () => ({ meta: [{ title: "Admin — Ecovely" }] }),
   beforeLoad: async () => {
     const { data: userData } = await supabase.auth.getUser();
-    if (!userData.user) throw redirect({ to: "/auth" });
+    if (!userData.user) throw redirect({ to: "/skyadmin" });
     const { data: roles } = await supabase
       .from("user_roles")
       .select("role")
@@ -67,10 +67,12 @@ function isActivePath(path: string, item: { to: string; exact?: boolean }) {
 
 function AdminLayout() {
   const path = useRouterState({ select: (s) => s.location.pathname });
+  const navigate = useNavigate();
 
   const onSignOut = async () => {
     await supabase.auth.signOut();
     toast.success("Signed out");
+    navigate({ to: "/skyadmin" });
   };
 
   const activeLabel =

@@ -35,7 +35,7 @@ function ProfilePage() {
   const handleLogout = async () => {
     await supabase.auth.signOut();
     toast.success("Signed out");
-    navigate({ to: "/auth" });
+    navigate({ to: "/login" });
   };
 
   return (

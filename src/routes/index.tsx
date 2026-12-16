@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { PRODUCTS, type Product } from "@/lib/products";
 import { CategoryDrawer } from "@/components/category-drawer";
 import {
@@ -20,7 +20,14 @@ import {
   Coffee,
   Carrot,
   Sandwich,
-  
+  ChevronRight,
+  ChevronDown,
+  Smartphone,
+  Store,
+  Headset,
+  Zap,
+  LayoutGrid,
+  PackageSearch,
   ArrowRight,
 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -28,9 +35,9 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import heroImage from "@/assets/hero-groceries.jpg";
-import banner1 from "@/assets/banner-1.jpg";
-import banner2 from "@/assets/banner-2.jpg";
-import banner3 from "@/assets/banner-3.jpg";
+import banner1 from "@/assets/slider-1.jpg";
+import banner2 from "@/assets/slider-2.jpg";
+import banner3 from "@/assets/slider-3.jpg";
 import catBev from "@/assets/categories/beverages.png";
 import catFruit from "@/assets/categories/c2.jpeg";
 import catVeg from "@/assets/categories/c3.jpeg";
@@ -95,9 +102,8 @@ function Home() {
         
         <Categories />
         <FlashSale />
-        <ProductGrid title="Best Sellers" />
-        
-        <ProductGrid title="New Arrivals" />
+        <ProductGrid id="best-sellers" title="Best Sellers" />
+        <ProductGrid id="new-arrivals" title="New Arrivals" />
         <Brands />
         <Newsletter />
       </main>
@@ -106,95 +112,360 @@ function Home() {
   );
 }
 
+const SEARCH_HINTS = [
+  "Fresh Fruits & Snacks",
+  "Organic Vegetables",
+  "Halal Beef & Poultry",
+  "Dairy, Milk & Eggs",
+  "Artisan Bakery & Coffee",
+];
+
+function useTypewriterPlaceholder(words: string[], paused: boolean) {
+  const [wordIdx, setWordIdx] = useState(0);
+  const [charIdx, setCharIdx] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const current = words[wordIdx % words.length];
+    const delay = deleting ? 45 : charIdx === current.length ? 1500 : 85;
+    const timer = setTimeout(() => {
+      if (!deleting && charIdx < current.length) {
+        setCharIdx((c) => c + 1);
+      } else if (!deleting && charIdx === current.length) {
+        setDeleting(true);
+      } else if (deleting && charIdx > 0) {
+        setCharIdx((c) => c - 1);
+      } else {
+        setDeleting(false);
+        setWordIdx((w) => (w + 1) % words.length);
+      }
+    }, delay);
+    return () => clearTimeout(timer);
+  }, [words, wordIdx, charIdx, deleting, paused]);
+
+  const current = words[wordIdx % words.length];
+  return `Search "${current.slice(0, charIdx)}"`;
+}
+
 function Header() {
+  const navigate = useNavigate();
+  const [searchQuery, setSearchQuery] = useState("");
+  const animatedPlaceholder = useTypewriterPlaceholder(SEARCH_HINTS, searchQuery.length > 0);
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    navigate({ to: "/shop", search: { q: searchQuery.trim() } });
+  };
+
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
-      <div className="hidden border-b bg-primary/5 py-2 md:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 text-xs text-muted-foreground">
-          <div className="flex items-center gap-2">
-            <MapPin className="h-3.5 w-3.5" />
-            <span>Deliver to <b className="text-foreground">New York, 10001</b></span>
-          </div>
-          <div className="flex items-center gap-4">
-            <span>Help</span>
-            <span>Track order</span>
-            <span>EN / USD</span>
+    <>
+      <div className="hidden bg-white md:block">
+        <div className="mx-auto max-w-7xl px-4 pt-2 pb-1.5">
+          <div className="flex items-center justify-between rounded-lg bg-gradient-to-r from-[#fff1ee] via-[#fff6f4] to-[#fff1ee] px-5 py-2.5 text-[13px] text-foreground/85">
+            <Link
+              to="/addresses"
+              className="inline-flex items-center gap-2 font-medium transition hover:text-primary"
+            >
+              <MapPin className="h-4 w-4 text-primary" />
+              <span>Add Delivery Address</span>
+              <ChevronRight className="h-4 w-4 text-muted-foreground" />
+            </Link>
+            <div className="flex items-center divide-x divide-border/70 text-xs font-medium tracking-wide uppercase">
+              <span className="inline-flex items-center gap-2 pr-3.5">
+                <Smartphone className="h-4 w-4 text-primary" />
+                SAVE MORE ON APP
+              </span>
+              <Link
+                to="/shop"
+                className="inline-flex items-center gap-2 px-3.5 transition hover:text-primary"
+              >
+                <Store className="h-4 w-4 text-primary" />
+                SELL ON ECOVELY
+              </Link>
+              <Link
+                to="/profile"
+                className="inline-flex items-center gap-2 px-3.5 transition hover:text-primary"
+              >
+                <Headset className="h-4 w-4 text-primary" />
+                CUSTOMER CARE
+              </Link>
+              <Link
+                to="/orders"
+                className="inline-flex items-center gap-2 pl-3.5 transition hover:text-primary"
+              >
+                <Truck className="h-4 w-4 text-primary" />
+                TRACK MY ORDER
+              </Link>
+            </div>
           </div>
         </div>
       </div>
-      <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-4">
-        <CategoryDrawer
-          trigger={
-            <button className="lg:hidden" aria-label="Open categories">
-              <Menu className="h-6 w-6" />
-            </button>
-          }
-        />
-        <a href="/" className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Carrot className="h-5 w-5" />
+
+      <header className="sticky top-0 z-40 border-b bg-white">
+        <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 pt-2 pb-3 lg:gap-6">
+          <CategoryDrawer
+            trigger={
+              <button className="lg:hidden" aria-label="Open categories">
+                <Menu className="h-6 w-6" />
+              </button>
+            }
+          />
+          <Link to="/" className="flex shrink-0 items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#f53d2d] to-[#ff6b3d] text-white shadow-sm shadow-[#f53d2d]/25">
+              <Carrot className="h-5 w-5" />
+            </div>
+            <span className="bg-gradient-to-r from-[#f53d2d] to-[#ff6b3d] bg-clip-text text-2xl font-bold tracking-tight text-transparent">
+              Ecovely
+            </span>
+          </Link>
+
+          <form onSubmit={handleSearch} className="hidden flex-1 lg:block">
+            <div className="mx-auto flex h-[52px] max-w-[820px] items-center overflow-hidden rounded-md border border-border bg-[#F7F7F8] transition focus-within:border-[#f53d2d] focus-within:ring-1 focus-within:ring-[#f53d2d]">
+              <Search className="ml-4 h-4 w-4 shrink-0 text-muted-foreground" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={animatedPlaceholder}
+                className="h-full flex-1 bg-transparent px-3 text-[15px] font-medium outline-none placeholder:text-[15px] placeholder:font-semibold placeholder:text-muted-foreground/85"
+              />
+              <button
+                type="submit"
+                aria-label="Search"
+                className="flex h-full w-14 shrink-0 items-center justify-center bg-gradient-to-r from-[#f53d2d] to-[#ff6b3d] text-white transition hover:brightness-105"
+              >
+                <Search className="h-5 w-5" />
+              </button>
+            </div>
+          </form>
+
+          <div className="ml-auto flex items-center gap-5 lg:gap-7">
+            <Link
+              to="/shop"
+              className="hidden flex-col items-center gap-1 text-[13px] font-medium text-foreground/85 transition hover:text-primary md:flex"
+            >
+              <Heart className="h-[22px] w-[22px]" />
+              <span>Wishlist</span>
+            </Link>
+            <Link
+              to="/shop"
+              className="relative flex flex-col items-center gap-1 text-[13px] font-medium text-foreground/85 transition hover:text-primary"
+            >
+              <div className="relative">
+                <ShoppingCart className="h-[22px] w-[22px]" />
+                <Badge className="absolute -right-2.5 -top-2 flex h-[18px] w-[18px] items-center justify-center rounded-full p-0 text-[10px]">
+                  3
+                </Badge>
+              </div>
+              <span className="hidden sm:inline">Cart</span>
+            </Link>
+            <Link
+              to="/profile"
+              className="hidden flex-col items-center gap-1 text-[13px] font-medium text-foreground/85 transition hover:text-primary md:flex"
+            >
+              <User className="h-[22px] w-[22px]" />
+              <span>Profile</span>
+            </Link>
           </div>
-          <span className="text-xl font-bold tracking-tight">Tokyohalal</span>
-        </a>
-        <div className="hidden flex-1 lg:block">
-          <div className="relative mx-auto max-w-2xl">
-            <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              placeholder="Search for fruits, vegetables, snacks…"
-              className="h-11 rounded-full border-border pl-11 pr-28"
+        </div>
+
+        <div className="border-t bg-white px-4 py-2 lg:hidden">
+          <form onSubmit={handleSearch} className="flex h-12 items-center overflow-hidden rounded-md border border-border bg-[#F7F7F8]">
+            <Search className="ml-3 h-4 w-4 shrink-0 text-muted-foreground" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={animatedPlaceholder}
+              className="h-full flex-1 bg-transparent px-2.5 text-[15px] font-medium outline-none placeholder:text-[15px] placeholder:font-semibold placeholder:text-muted-foreground/85"
             />
-            <Button size="sm" className="absolute right-1.5 top-1.5 h-8 rounded-full">Search</Button>
+            <button
+              type="submit"
+              aria-label="Search"
+              className="flex h-full w-11 shrink-0 items-center justify-center bg-gradient-to-r from-[#f53d2d] to-[#ff6b3d] text-white"
+            >
+              <Search className="h-4 w-4" />
+            </button>
+          </form>
+        </div>
+      </header>
+
+      <nav className="hidden border-b border-border/60 bg-white lg:block">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2.5 text-sm">
+          <div className="flex items-center gap-5 xl:gap-6">
+            <CategoryDrawer
+              trigger={
+                <button
+                  type="button"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-gradient-to-r from-[#f53d2d] to-[#ff6b3d] px-3.5 py-2 text-sm font-semibold text-white shadow-sm shadow-[#f53d2d]/25 transition hover:brightness-105"
+                >
+                  <LayoutGrid className="h-4 w-4 text-white" />
+                  <span>All Categories</span>
+                  <ChevronDown className="h-4 w-4 text-white/85" />
+                </button>
+              }
+            />
+            <a
+              href="#new-arrivals"
+              className="whitespace-nowrap font-medium text-foreground/85 transition hover:text-primary"
+            >
+              New Arrivals
+            </a>
+            <a
+              href="#best-sellers"
+              className="whitespace-nowrap font-medium text-foreground/85 transition hover:text-primary"
+            >
+              Best Sellers
+            </a>
+            <Link
+              to="/shop"
+              search={{ sort: "popular" }}
+              className="whitespace-nowrap font-medium text-foreground/85 transition hover:text-primary"
+            >
+              Trending Now
+            </Link>
+            <a
+              href="#flash-sale"
+              className="whitespace-nowrap font-medium text-foreground/85 transition hover:text-primary"
+            >
+              Special Offers
+            </a>
+            <Link
+              to="/shop"
+              search={{ sort: "rating" }}
+              className="whitespace-nowrap font-medium text-foreground/85 transition hover:text-primary"
+            >
+              Top Rated
+            </Link>
+            <Link
+              to="/shop"
+              className="whitespace-nowrap font-medium text-foreground/85 transition hover:text-primary"
+            >
+              Recommended
+            </Link>
+          </div>
+          <div className="flex shrink-0 items-center gap-4">
+            <a
+              href="#flash-sale"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#f53d2d] transition hover:opacity-80"
+            >
+              <Zap className="h-4 w-4 fill-[#f53d2d] text-[#f53d2d]" />
+              Flash Deals
+            </a>
+            <Link
+              to="/orders"
+              className="inline-flex items-center gap-2 rounded-lg border border-border bg-white px-3.5 py-1.5 text-sm font-medium text-foreground shadow-2xs transition hover:border-[#f53d2d]/40 hover:bg-[#fff6f4]"
+            >
+              <PackageSearch className="h-4 w-4 text-[#f53d2d]" />
+              <span>Track order</span>
+            </Link>
           </div>
         </div>
-        <div className="ml-auto flex items-center gap-1">
-          <Button variant="ghost" size="icon" className="hidden md:inline-flex"><Heart className="h-5 w-5" /></Button>
-          <Button variant="ghost" size="icon" className="hidden md:inline-flex"><User className="h-5 w-5" /></Button>
-          <Button variant="ghost" className="relative gap-2">
-            <ShoppingCart className="h-5 w-5" />
-            <span className="hidden sm:inline">Cart</span>
-            <Badge className="absolute -right-1 -top-1 h-5 w-5 justify-center rounded-full p-0">3</Badge>
-          </Button>
-        </div>
-      </div>
-      <div className="border-t px-4 py-2 lg:hidden">
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input placeholder="Search groceries…" className="h-10 rounded-full pl-10" />
-        </div>
-      </div>
-    </header>
+      </nav>
+    </>
   );
 }
 
-const BANNERS = [banner1, banner2, banner3];
+const HERO_SLIDES = [
+  {
+    src: banner1,
+    tab: "FRESH PRODUCE",
+    badge: "FARM TO KITCHEN",
+    title: "Fresh stock for every season",
+    subtitle: "Crisp fruits, organic vegetables, and daily harvests sourced from trusted growers.",
+    primaryLabel: "Shop produce",
+    primaryCategory: "Fresh Fruits",
+    secondaryLabel: "Vegetables",
+    secondaryCategory: "Vegetables",
+  },
+  {
+    src: banner2,
+    tab: "HALAL MEATS & DAIRY",
+    badge: "100% CERTIFIED HALAL",
+    title: "Premium cuts & daily dairy",
+    subtitle: "Chilled halal beef, poultry, seafood, and farm-fresh milk delivered in minutes.",
+    primaryLabel: "Shop meats",
+    primaryCategory: "Meat",
+    secondaryLabel: "Dairy & Eggs",
+    secondaryCategory: "Dairy & Eggs",
+  },
+  {
+    src: banner3,
+    tab: "PANTRY & SNACKS",
+    badge: "WEEKLY ESSENTIALS",
+    title: "Stock up your pantry effortlessly",
+    subtitle: "Artisan bakery, roasted coffee, snacks, and beverages at everyday great value.",
+    primaryLabel: "Shop pantry",
+    primaryCategory: "Bakery",
+    secondaryLabel: "Beverages",
+    secondaryCategory: "Beverages",
+  },
+];
 
 function Hero() {
   const [idx, setIdx] = useState(0);
+
   useEffect(() => {
-    const t = setInterval(() => setIdx((i) => (i + 1) % BANNERS.length), 4500);
+    const t = setInterval(() => setIdx((i) => (i + 1) % HERO_SLIDES.length), 4500);
     return () => clearInterval(t);
   }, []);
+
   return (
-    <section className="mx-auto max-w-7xl px-4 pt-6">
-      <div className="relative overflow-hidden rounded-3xl bg-muted">
-        <div
-          className="flex transition-transform duration-700 ease-out"
-          style={{ transform: `translateX(-${idx * 100}%)` }}
-        >
-          {BANNERS.map((src, i) => (
-            <img
-              key={i}
-              src={src}
-              alt={`Banner ${i + 1}`}
-              width={1600}
-              height={600}
-              loading={i === 0 ? "eager" : "lazy"}
-              className="min-w-full object-cover aspect-[16/6]"
-            />
-          ))}
+    <section className="mx-auto max-w-7xl px-4 pt-4">
+      <div className="flex gap-4">
+        <aside className="hidden w-64 shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-border/80 bg-white shadow-2xs lg:flex">
+          <div className="divide-y divide-border/40 py-1">
+            {categories.map((cat) => (
+              <Link
+                key={cat.name}
+                to="/shop"
+                search={{ category: cat.name }}
+                className="group flex items-center justify-between px-3.5 py-2.5 text-sm text-foreground/85 transition hover:bg-[#fff2ef]/80 hover:text-foreground"
+              >
+                <span className="flex items-center gap-3 min-w-0">
+                  <img
+                    src={cat.image}
+                    alt={cat.name}
+                    className="h-6 w-6 shrink-0 rounded-md object-cover"
+                  />
+                  <span className="truncate font-medium">{cat.name}</span>
+                </span>
+                <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground/70 transition group-hover:translate-x-0.5 group-hover:text-foreground" />
+              </Link>
+            ))}
+          </div>
+          <Link
+            to="/shop"
+            className="flex items-center justify-between border-t border-[#f53d2d]/10 bg-gradient-to-r from-[#fff1ee] to-[#fff6f4] px-4 py-3 text-sm font-semibold text-[#f53d2d] transition hover:from-[#ffe5df] hover:to-[#ffede9]"
+          >
+            <span className="inline-flex items-center gap-2">
+              <LayoutGrid className="h-4 w-4 text-[#f53d2d]" />
+              All categories
+            </span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </aside>
+
+        <div className="relative flex-1 overflow-hidden rounded-2xl bg-muted shadow-sm">
+          <div
+            className="flex h-full transition-transform duration-700 ease-out"
+            style={{ transform: `translateX(-${idx * 100}%)` }}
+          >
+            {HERO_SLIDES.map((slide, i) => (
+              <div key={slide.tab} className="min-w-full h-[320px] sm:h-[380px] lg:h-[430px]">
+                <img
+                  src={slide.src}
+                  alt={slide.title}
+                  width={1600}
+                  height={600}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            ))}
+          </div>
         </div>
-
-
       </div>
     </section>
   );
@@ -284,12 +555,12 @@ function ProductCarousel({ items }: { items: Product[] }) {
 
 function FlashSale() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-5">
+    <section id="flash-sale" className="mx-auto max-w-7xl px-4 py-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h2 className="text-2xl font-medium tracking-tight md:text-3xl">Flash Sale</h2>
         <Link
           to="/shop"
-          className="inline-flex items-center gap-1 rounded-full bg-green-50 px-4 py-1.5 text-sm font-medium text-green-900 transition hover:bg-green-100"
+          className="inline-flex items-center gap-1 rounded-full bg-[#fff2ef] px-4 py-1.5 text-sm font-medium text-[#d92d1e] transition hover:bg-[#ffe4de]"
         >
           More <ArrowRight className="h-4 w-4" />
         </Link>
@@ -299,14 +570,14 @@ function FlashSale() {
   );
 }
 
-function ProductGrid({ title }: { title: string; subtitle?: string }) {
+function ProductGrid({ id, title }: { id?: string; title: string; subtitle?: string }) {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-5">
+    <section id={id} className="mx-auto max-w-7xl px-4 py-5">
       <div className="flex items-center justify-between">
         <SectionHeading title={title} />
         <Link
           to="/shop"
-          className="inline-flex items-center gap-1 rounded-full bg-green-50 px-4 py-1.5 text-sm font-medium text-green-900 transition hover:bg-green-100"
+          className="inline-flex items-center gap-1 rounded-full bg-[#fff2ef] px-4 py-1.5 text-sm font-medium text-[#d92d1e] transition hover:bg-[#ffe4de]"
         >
           More <ArrowRight className="h-4 w-4" />
         </Link>
@@ -358,7 +629,7 @@ function PromoBanner() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-5">
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="relative overflow-hidden rounded-2xl bg-primary p-8 text-primary-foreground">
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#f53d2d] to-[#ff6b3d] p-8 text-white">
           <div className="max-w-xs">
             <div className="text-xs uppercase tracking-widest opacity-80">Weekend Special</div>
             <h3 className="mt-2 text-3xl font-bold leading-tight">Save 30% on fresh produce</h3>
@@ -467,7 +738,7 @@ function Footer() {
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                 <Carrot className="h-5 w-5" />
               </div>
-              <span className="text-2xl font-bold tracking-tight text-foreground">Tokyohalal</span>
+              <span className="text-2xl font-bold tracking-tight text-foreground">Ecovely</span>
             </div>
             <p className="max-w-xs leading-relaxed text-muted-foreground">
               Your premier destination for high-quality, fresh halal groceries delivered directly to your doorstep across the city.
@@ -523,7 +794,7 @@ function Footer() {
 
         <div className="flex flex-col items-center justify-between gap-6 border-t border-secondary pt-8 md:flex-row">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Tokyohalal. All rights reserved.
+            © {new Date().getFullYear()} Ecovely. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <a href="#" aria-label="Facebook" className="text-muted-foreground transition-colors hover:text-primary">
