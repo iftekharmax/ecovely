@@ -9,96 +9,62 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as CartRouteImport } from './routes/cart'
-import { Route as CategoriesRouteImport } from './routes/categories'
-import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as ShopRouteImport } from './routes/shop'
-import { Route as VerifyEmailRouteImport } from './routes/verify-email'
 import { Route as WishlistRouteImport } from './routes/wishlist'
-import { Route as AuthenticatedAddressesRouteImport } from './routes/_authenticated/addresses'
-import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
-import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
-import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
-import { Route as CategoryNameRouteImport } from './routes/category.$name'
+import { Route as VerifyEmailRouteImport } from './routes/verify-email'
+import { Route as ShopRouteImport } from './routes/shop'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as CategoriesRouteImport } from './routes/categories'
+import { Route as CartRouteImport } from './routes/cart'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProductsProductIdRouteImport } from './routes/products.$productId'
+import { Route as CategoryNameRouteImport } from './routes/category.$name'
+import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
+import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedAddressesRouteImport } from './routes/_authenticated/addresses'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
-import { Route as AuthenticatedAdminOrdersRouteImport } from './routes/_authenticated/admin.orders'
-import { Route as AuthenticatedAdminPosRouteImport } from './routes/_authenticated/admin.pos'
-import { Route as AuthenticatedAdminSalesRouteImport } from './routes/_authenticated/admin.sales'
 import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authenticated/admin.users'
-import { Route as AuthenticatedAdminAttributesIndexRouteImport } from './routes/_authenticated/admin.attributes.index'
-import { Route as AuthenticatedAdminAttributesNewRouteImport } from './routes/_authenticated/admin.attributes.new'
-import { Route as AuthenticatedAdminBrandsIndexRouteImport } from './routes/_authenticated/admin.brands.index'
-import { Route as AuthenticatedAdminBrandsNewRouteImport } from './routes/_authenticated/admin.brands.new'
-import { Route as AuthenticatedAdminCategoriesIndexRouteImport } from './routes/_authenticated/admin.categories.index'
-import { Route as AuthenticatedAdminCategoriesNewRouteImport } from './routes/_authenticated/admin.categories.new'
-import { Route as AuthenticatedAdminProductsIndexRouteImport } from './routes/_authenticated/admin.products.index'
-import { Route as AuthenticatedAdminProductsNewRouteImport } from './routes/_authenticated/admin.products.new'
-import { Route as AuthenticatedAdminPurchaseReturnsIndexRouteImport } from './routes/_authenticated/admin.purchase-returns.index'
-import { Route as AuthenticatedAdminPurchaseReturnsIdRouteImport } from './routes/_authenticated/admin.purchase-returns.$id'
-import { Route as AuthenticatedAdminPurchaseReturnsNewRouteImport } from './routes/_authenticated/admin.purchase-returns.new'
-import { Route as AuthenticatedAdminPurchasesIndexRouteImport } from './routes/_authenticated/admin.purchases.index'
-import { Route as AuthenticatedAdminPurchasesIdRouteImport } from './routes/_authenticated/admin.purchases.$id'
-import { Route as AuthenticatedAdminPurchasesNewRouteImport } from './routes/_authenticated/admin.purchases.new'
-import { Route as AuthenticatedAdminSalesReturnsIndexRouteImport } from './routes/_authenticated/admin.sales-returns.index'
-import { Route as AuthenticatedAdminSalesReturnsNewRouteImport } from './routes/_authenticated/admin.sales-returns.new'
-import { Route as AuthenticatedAdminSalesIdRouteImport } from './routes/_authenticated/admin.sales.$id'
-import { Route as AuthenticatedAdminStockAdjustmentsIndexRouteImport } from './routes/_authenticated/admin.stock-adjustments.index'
-import { Route as AuthenticatedAdminSubcategoriesIndexRouteImport } from './routes/_authenticated/admin.subcategories.index'
-import { Route as AuthenticatedAdminSubcategoriesNewRouteImport } from './routes/_authenticated/admin.subcategories.new'
-import { Route as AuthenticatedAdminSuppliersIndexRouteImport } from './routes/_authenticated/admin.suppliers.index'
-import { Route as AuthenticatedAdminSuppliersNewRouteImport } from './routes/_authenticated/admin.suppliers.new'
+import { Route as AuthenticatedAdminSalesRouteImport } from './routes/_authenticated/admin.sales'
+import { Route as AuthenticatedAdminPosRouteImport } from './routes/_authenticated/admin.pos'
+import { Route as AuthenticatedAdminOrdersRouteImport } from './routes/_authenticated/admin.orders'
 import { Route as AuthenticatedAdminUnitsIndexRouteImport } from './routes/_authenticated/admin.units.index'
+import { Route as AuthenticatedAdminSuppliersIndexRouteImport } from './routes/_authenticated/admin.suppliers.index'
+import { Route as AuthenticatedAdminSubcategoriesIndexRouteImport } from './routes/_authenticated/admin.subcategories.index'
+import { Route as AuthenticatedAdminStockAdjustmentsIndexRouteImport } from './routes/_authenticated/admin.stock-adjustments.index'
+import { Route as AuthenticatedAdminSalesReturnsIndexRouteImport } from './routes/_authenticated/admin.sales-returns.index'
+import { Route as AuthenticatedAdminPurchasesIndexRouteImport } from './routes/_authenticated/admin.purchases.index'
+import { Route as AuthenticatedAdminPurchaseReturnsIndexRouteImport } from './routes/_authenticated/admin.purchase-returns.index'
+import { Route as AuthenticatedAdminProductsIndexRouteImport } from './routes/_authenticated/admin.products.index'
+import { Route as AuthenticatedAdminCategoriesIndexRouteImport } from './routes/_authenticated/admin.categories.index'
+import { Route as AuthenticatedAdminBrandsIndexRouteImport } from './routes/_authenticated/admin.brands.index'
+import { Route as AuthenticatedAdminAttributesIndexRouteImport } from './routes/_authenticated/admin.attributes.index'
 import { Route as AuthenticatedAdminUnitsNewRouteImport } from './routes/_authenticated/admin.units.new'
-import { Route as AuthenticatedAdminAttributesIdEditRouteImport } from './routes/_authenticated/admin.attributes.$id.edit'
-import { Route as AuthenticatedAdminBrandsIdEditRouteImport } from './routes/_authenticated/admin.brands.$id.edit'
-import { Route as AuthenticatedAdminCategoriesIdEditRouteImport } from './routes/_authenticated/admin.categories.$id.edit'
-import { Route as AuthenticatedAdminProductsIdEditRouteImport } from './routes/_authenticated/admin.products.$id.edit'
-import { Route as AuthenticatedAdminSubcategoriesIdEditRouteImport } from './routes/_authenticated/admin.subcategories.$id.edit'
-import { Route as AuthenticatedAdminSuppliersIdEditRouteImport } from './routes/_authenticated/admin.suppliers.$id.edit'
+import { Route as AuthenticatedAdminSuppliersNewRouteImport } from './routes/_authenticated/admin.suppliers.new'
+import { Route as AuthenticatedAdminSubcategoriesNewRouteImport } from './routes/_authenticated/admin.subcategories.new'
+import { Route as AuthenticatedAdminSalesIdRouteImport } from './routes/_authenticated/admin.sales.$id'
+import { Route as AuthenticatedAdminSalesReturnsNewRouteImport } from './routes/_authenticated/admin.sales-returns.new'
+import { Route as AuthenticatedAdminPurchasesNewRouteImport } from './routes/_authenticated/admin.purchases.new'
+import { Route as AuthenticatedAdminPurchasesIdRouteImport } from './routes/_authenticated/admin.purchases.$id'
+import { Route as AuthenticatedAdminPurchaseReturnsNewRouteImport } from './routes/_authenticated/admin.purchase-returns.new'
+import { Route as AuthenticatedAdminPurchaseReturnsIdRouteImport } from './routes/_authenticated/admin.purchase-returns.$id'
+import { Route as AuthenticatedAdminProductsNewRouteImport } from './routes/_authenticated/admin.products.new'
+import { Route as AuthenticatedAdminCategoriesNewRouteImport } from './routes/_authenticated/admin.categories.new'
+import { Route as AuthenticatedAdminBrandsNewRouteImport } from './routes/_authenticated/admin.brands.new'
+import { Route as AuthenticatedAdminAttributesNewRouteImport } from './routes/_authenticated/admin.attributes.new'
 import { Route as AuthenticatedAdminUnitsIdEditRouteImport } from './routes/_authenticated/admin.units.$id.edit'
+import { Route as AuthenticatedAdminSuppliersIdEditRouteImport } from './routes/_authenticated/admin.suppliers.$id.edit'
+import { Route as AuthenticatedAdminSubcategoriesIdEditRouteImport } from './routes/_authenticated/admin.subcategories.$id.edit'
+import { Route as AuthenticatedAdminProductsIdEditRouteImport } from './routes/_authenticated/admin.products.$id.edit'
+import { Route as AuthenticatedAdminCategoriesIdEditRouteImport } from './routes/_authenticated/admin.categories.$id.edit'
+import { Route as AuthenticatedAdminBrandsIdEditRouteImport } from './routes/_authenticated/admin.brands.$id.edit'
+import { Route as AuthenticatedAdminAttributesIdEditRouteImport } from './routes/_authenticated/admin.attributes.$id.edit'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CartRoute = CartRouteImport.update({
-  id: '/cart',
-  path: '/cart',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CategoriesRoute = CategoriesRouteImport.update({
-  id: '/categories',
-  path: '/categories',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
-  id: '/forgot-password',
-  path: '/forgot-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ShopRoute = ShopRouteImport.update({
-  id: '/shop',
-  path: '/shop',
+const WishlistRoute = WishlistRouteImport.update({
+  id: '/wishlist',
+  path: '/wishlist',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VerifyEmailRoute = VerifyEmailRouteImport.update({
@@ -106,34 +72,43 @@ const VerifyEmailRoute = VerifyEmailRouteImport.update({
   path: '/verify-email',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WishlistRoute = WishlistRouteImport.update({
-  id: '/wishlist',
-  path: '/wishlist',
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedAddressesRoute = AuthenticatedAddressesRouteImport.update({
-  id: '/addresses',
-  path: '/addresses',
-  getParentRoute: () => AuthenticatedRouteRoute,
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => AuthenticatedRouteRoute,
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedOrdersRoute = AuthenticatedOrdersRouteImport.update({
-  id: '/orders',
-  path: '/orders',
-  getParentRoute: () => AuthenticatedRouteRoute,
+const CategoriesRoute = CategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => AuthenticatedRouteRoute,
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const CategoryNameRoute = CategoryNameRouteImport.update({
-  id: '/category/$name',
-  path: '/category/$name',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsProductIdRoute = ProductsProductIdRouteImport.update({
@@ -141,9 +116,49 @@ const ProductsProductIdRoute = ProductsProductIdRouteImport.update({
   path: '/products/$productId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CategoryNameRoute = CategoryNameRouteImport.update({
+  id: '/category/$name',
+  path: '/category/$name',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedOrdersRoute = AuthenticatedOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAddressesRoute = AuthenticatedAddressesRouteImport.update({
+  id: '/addresses',
+  path: '/addresses',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminUsersRoute = AuthenticatedAdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminSalesRoute = AuthenticatedAdminSalesRouteImport.update({
+  id: '/sales',
+  path: '/sales',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminPosRoute = AuthenticatedAdminPosRouteImport.update({
+  id: '/pos',
+  path: '/pos',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
 const AuthenticatedAdminOrdersRoute =
@@ -152,139 +167,10 @@ const AuthenticatedAdminOrdersRoute =
     path: '/orders',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const AuthenticatedAdminPosRoute = AuthenticatedAdminPosRouteImport.update({
-  id: '/pos',
-  path: '/pos',
-  getParentRoute: () => AuthenticatedAdminRoute,
-} as any)
-const AuthenticatedAdminSalesRoute = AuthenticatedAdminSalesRouteImport.update({
-  id: '/sales',
-  path: '/sales',
-  getParentRoute: () => AuthenticatedAdminRoute,
-} as any)
-const AuthenticatedAdminUsersRoute = AuthenticatedAdminUsersRouteImport.update({
-  id: '/users',
-  path: '/users',
-  getParentRoute: () => AuthenticatedAdminRoute,
-} as any)
-const AuthenticatedAdminAttributesIndexRoute =
-  AuthenticatedAdminAttributesIndexRouteImport.update({
-    id: '/attributes/',
-    path: '/attributes/',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminAttributesNewRoute =
-  AuthenticatedAdminAttributesNewRouteImport.update({
-    id: '/attributes/new',
-    path: '/attributes/new',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminBrandsIndexRoute =
-  AuthenticatedAdminBrandsIndexRouteImport.update({
-    id: '/brands/',
-    path: '/brands/',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminBrandsNewRoute =
-  AuthenticatedAdminBrandsNewRouteImport.update({
-    id: '/brands/new',
-    path: '/brands/new',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminCategoriesIndexRoute =
-  AuthenticatedAdminCategoriesIndexRouteImport.update({
-    id: '/categories/',
-    path: '/categories/',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminCategoriesNewRoute =
-  AuthenticatedAdminCategoriesNewRouteImport.update({
-    id: '/categories/new',
-    path: '/categories/new',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminProductsIndexRoute =
-  AuthenticatedAdminProductsIndexRouteImport.update({
-    id: '/products/',
-    path: '/products/',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminProductsNewRoute =
-  AuthenticatedAdminProductsNewRouteImport.update({
-    id: '/products/new',
-    path: '/products/new',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminPurchaseReturnsIndexRoute =
-  AuthenticatedAdminPurchaseReturnsIndexRouteImport.update({
-    id: '/purchase-returns/',
-    path: '/purchase-returns/',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminPurchaseReturnsIdRoute =
-  AuthenticatedAdminPurchaseReturnsIdRouteImport.update({
-    id: '/purchase-returns/$id',
-    path: '/purchase-returns/$id',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminPurchaseReturnsNewRoute =
-  AuthenticatedAdminPurchaseReturnsNewRouteImport.update({
-    id: '/purchase-returns/new',
-    path: '/purchase-returns/new',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminPurchasesIndexRoute =
-  AuthenticatedAdminPurchasesIndexRouteImport.update({
-    id: '/purchases/',
-    path: '/purchases/',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminPurchasesIdRoute =
-  AuthenticatedAdminPurchasesIdRouteImport.update({
-    id: '/purchases/$id',
-    path: '/purchases/$id',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminPurchasesNewRoute =
-  AuthenticatedAdminPurchasesNewRouteImport.update({
-    id: '/purchases/new',
-    path: '/purchases/new',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminSalesReturnsIndexRoute =
-  AuthenticatedAdminSalesReturnsIndexRouteImport.update({
-    id: '/sales-returns/',
-    path: '/sales-returns/',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminSalesReturnsNewRoute =
-  AuthenticatedAdminSalesReturnsNewRouteImport.update({
-    id: '/sales-returns/new',
-    path: '/sales-returns/new',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminSalesIdRoute =
-  AuthenticatedAdminSalesIdRouteImport.update({
-    id: '/$id',
-    path: '/$id',
-    getParentRoute: () => AuthenticatedAdminSalesRoute,
-  } as any)
-const AuthenticatedAdminStockAdjustmentsIndexRoute =
-  AuthenticatedAdminStockAdjustmentsIndexRouteImport.update({
-    id: '/stock-adjustments/',
-    path: '/stock-adjustments/',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminSubcategoriesIndexRoute =
-  AuthenticatedAdminSubcategoriesIndexRouteImport.update({
-    id: '/subcategories/',
-    path: '/subcategories/',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminSubcategoriesNewRoute =
-  AuthenticatedAdminSubcategoriesNewRouteImport.update({
-    id: '/subcategories/new',
-    path: '/subcategories/new',
+const AuthenticatedAdminUnitsIndexRoute =
+  AuthenticatedAdminUnitsIndexRouteImport.update({
+    id: '/units/',
+    path: '/units/',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminSuppliersIndexRoute =
@@ -293,16 +179,58 @@ const AuthenticatedAdminSuppliersIndexRoute =
     path: '/suppliers/',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const AuthenticatedAdminSuppliersNewRoute =
-  AuthenticatedAdminSuppliersNewRouteImport.update({
-    id: '/suppliers/new',
-    path: '/suppliers/new',
+const AuthenticatedAdminSubcategoriesIndexRoute =
+  AuthenticatedAdminSubcategoriesIndexRouteImport.update({
+    id: '/subcategories/',
+    path: '/subcategories/',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const AuthenticatedAdminUnitsIndexRoute =
-  AuthenticatedAdminUnitsIndexRouteImport.update({
-    id: '/units/',
-    path: '/units/',
+const AuthenticatedAdminStockAdjustmentsIndexRoute =
+  AuthenticatedAdminStockAdjustmentsIndexRouteImport.update({
+    id: '/stock-adjustments/',
+    path: '/stock-adjustments/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminSalesReturnsIndexRoute =
+  AuthenticatedAdminSalesReturnsIndexRouteImport.update({
+    id: '/sales-returns/',
+    path: '/sales-returns/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminPurchasesIndexRoute =
+  AuthenticatedAdminPurchasesIndexRouteImport.update({
+    id: '/purchases/',
+    path: '/purchases/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminPurchaseReturnsIndexRoute =
+  AuthenticatedAdminPurchaseReturnsIndexRouteImport.update({
+    id: '/purchase-returns/',
+    path: '/purchase-returns/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminProductsIndexRoute =
+  AuthenticatedAdminProductsIndexRouteImport.update({
+    id: '/products/',
+    path: '/products/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminCategoriesIndexRoute =
+  AuthenticatedAdminCategoriesIndexRouteImport.update({
+    id: '/categories/',
+    path: '/categories/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminBrandsIndexRoute =
+  AuthenticatedAdminBrandsIndexRouteImport.update({
+    id: '/brands/',
+    path: '/brands/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminAttributesIndexRoute =
+  AuthenticatedAdminAttributesIndexRouteImport.update({
+    id: '/attributes/',
+    path: '/attributes/',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminUnitsNewRoute =
@@ -311,34 +239,82 @@ const AuthenticatedAdminUnitsNewRoute =
     path: '/units/new',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const AuthenticatedAdminAttributesIdEditRoute =
-  AuthenticatedAdminAttributesIdEditRouteImport.update({
-    id: '/attributes/$id/edit',
-    path: '/attributes/$id/edit',
+const AuthenticatedAdminSuppliersNewRoute =
+  AuthenticatedAdminSuppliersNewRouteImport.update({
+    id: '/suppliers/new',
+    path: '/suppliers/new',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const AuthenticatedAdminBrandsIdEditRoute =
-  AuthenticatedAdminBrandsIdEditRouteImport.update({
-    id: '/brands/$id/edit',
-    path: '/brands/$id/edit',
+const AuthenticatedAdminSubcategoriesNewRoute =
+  AuthenticatedAdminSubcategoriesNewRouteImport.update({
+    id: '/subcategories/new',
+    path: '/subcategories/new',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const AuthenticatedAdminCategoriesIdEditRoute =
-  AuthenticatedAdminCategoriesIdEditRouteImport.update({
-    id: '/categories/$id/edit',
-    path: '/categories/$id/edit',
+const AuthenticatedAdminSalesIdRoute =
+  AuthenticatedAdminSalesIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedAdminSalesRoute,
+  } as any)
+const AuthenticatedAdminSalesReturnsNewRoute =
+  AuthenticatedAdminSalesReturnsNewRouteImport.update({
+    id: '/sales-returns/new',
+    path: '/sales-returns/new',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const AuthenticatedAdminProductsIdEditRoute =
-  AuthenticatedAdminProductsIdEditRouteImport.update({
-    id: '/products/$id/edit',
-    path: '/products/$id/edit',
+const AuthenticatedAdminPurchasesNewRoute =
+  AuthenticatedAdminPurchasesNewRouteImport.update({
+    id: '/purchases/new',
+    path: '/purchases/new',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const AuthenticatedAdminSubcategoriesIdEditRoute =
-  AuthenticatedAdminSubcategoriesIdEditRouteImport.update({
-    id: '/subcategories/$id/edit',
-    path: '/subcategories/$id/edit',
+const AuthenticatedAdminPurchasesIdRoute =
+  AuthenticatedAdminPurchasesIdRouteImport.update({
+    id: '/purchases/$id',
+    path: '/purchases/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminPurchaseReturnsNewRoute =
+  AuthenticatedAdminPurchaseReturnsNewRouteImport.update({
+    id: '/purchase-returns/new',
+    path: '/purchase-returns/new',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminPurchaseReturnsIdRoute =
+  AuthenticatedAdminPurchaseReturnsIdRouteImport.update({
+    id: '/purchase-returns/$id',
+    path: '/purchase-returns/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminProductsNewRoute =
+  AuthenticatedAdminProductsNewRouteImport.update({
+    id: '/products/new',
+    path: '/products/new',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminCategoriesNewRoute =
+  AuthenticatedAdminCategoriesNewRouteImport.update({
+    id: '/categories/new',
+    path: '/categories/new',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminBrandsNewRoute =
+  AuthenticatedAdminBrandsNewRouteImport.update({
+    id: '/brands/new',
+    path: '/brands/new',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminAttributesNewRoute =
+  AuthenticatedAdminAttributesNewRouteImport.update({
+    id: '/attributes/new',
+    path: '/attributes/new',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminUnitsIdEditRoute =
+  AuthenticatedAdminUnitsIdEditRouteImport.update({
+    id: '/units/$id/edit',
+    path: '/units/$id/edit',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminSuppliersIdEditRoute =
@@ -347,10 +323,34 @@ const AuthenticatedAdminSuppliersIdEditRoute =
     path: '/suppliers/$id/edit',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const AuthenticatedAdminUnitsIdEditRoute =
-  AuthenticatedAdminUnitsIdEditRouteImport.update({
-    id: '/units/$id/edit',
-    path: '/units/$id/edit',
+const AuthenticatedAdminSubcategoriesIdEditRoute =
+  AuthenticatedAdminSubcategoriesIdEditRouteImport.update({
+    id: '/subcategories/$id/edit',
+    path: '/subcategories/$id/edit',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminProductsIdEditRoute =
+  AuthenticatedAdminProductsIdEditRouteImport.update({
+    id: '/products/$id/edit',
+    path: '/products/$id/edit',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminCategoriesIdEditRoute =
+  AuthenticatedAdminCategoriesIdEditRouteImport.update({
+    id: '/categories/$id/edit',
+    path: '/categories/$id/edit',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminBrandsIdEditRoute =
+  AuthenticatedAdminBrandsIdEditRouteImport.update({
+    id: '/brands/$id/edit',
+    path: '/brands/$id/edit',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminAttributesIdEditRoute =
+  AuthenticatedAdminAttributesIdEditRouteImport.update({
+    id: '/attributes/$id/edit',
+    path: '/attributes/$id/edit',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 
@@ -693,60 +693,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated': {
-      id: '/_authenticated'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cart': {
-      id: '/cart'
-      path: '/cart'
-      fullPath: '/cart'
-      preLoaderRoute: typeof CartRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/categories': {
-      id: '/categories'
-      path: '/categories'
-      fullPath: '/categories'
-      preLoaderRoute: typeof CategoriesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/forgot-password': {
-      id: '/forgot-password'
-      path: '/forgot-password'
-      fullPath: '/forgot-password'
-      preLoaderRoute: typeof ForgotPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/shop': {
-      id: '/shop'
-      path: '/shop'
-      fullPath: '/shop'
-      preLoaderRoute: typeof ShopRouteImport
+    '/wishlist': {
+      id: '/wishlist'
+      path: '/wishlist'
+      fullPath: '/wishlist'
+      preLoaderRoute: typeof WishlistRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/verify-email': {
@@ -756,46 +707,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VerifyEmailRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/wishlist': {
-      id: '/wishlist'
-      path: '/wishlist'
-      fullPath: '/wishlist'
-      preLoaderRoute: typeof WishlistRouteImport
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/addresses': {
-      id: '/_authenticated/addresses'
-      path: '/addresses'
-      fullPath: '/addresses'
-      preLoaderRoute: typeof AuthenticatedAddressesRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/admin': {
-      id: '/_authenticated/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AuthenticatedAdminRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/orders': {
-      id: '/_authenticated/orders'
-      path: '/orders'
-      fullPath: '/orders'
-      preLoaderRoute: typeof AuthenticatedOrdersRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/categories': {
+      id: '/categories'
+      path: '/categories'
+      fullPath: '/categories'
+      preLoaderRoute: typeof CategoriesRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/profile': {
-      id: '/_authenticated/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof AuthenticatedProfileRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/category/$name': {
-      id: '/category/$name'
-      path: '/category/$name'
-      fullPath: '/category/$name'
-      preLoaderRoute: typeof CategoryNameRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products/$productId': {
@@ -805,32 +770,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsProductIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/category/$name': {
+      id: '/category/$name'
+      path: '/category/$name'
+      fullPath: '/category/$name'
+      preLoaderRoute: typeof CategoryNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/profile': {
+      id: '/_authenticated/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthenticatedProfileRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/orders': {
+      id: '/_authenticated/orders'
+      path: '/orders'
+      fullPath: '/orders'
+      preLoaderRoute: typeof AuthenticatedOrdersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/addresses': {
+      id: '/_authenticated/addresses'
+      path: '/addresses'
+      fullPath: '/addresses'
+      preLoaderRoute: typeof AuthenticatedAddressesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
       path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/orders': {
-      id: '/_authenticated/admin/orders'
-      path: '/orders'
-      fullPath: '/admin/orders'
-      preLoaderRoute: typeof AuthenticatedAdminOrdersRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/pos': {
-      id: '/_authenticated/admin/pos'
-      path: '/pos'
-      fullPath: '/admin/pos'
-      preLoaderRoute: typeof AuthenticatedAdminPosRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/sales': {
-      id: '/_authenticated/admin/sales'
-      path: '/sales'
-      fullPath: '/admin/sales'
-      preLoaderRoute: typeof AuthenticatedAdminSalesRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/users': {
@@ -840,158 +819,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminUsersRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/_authenticated/admin/attributes/': {
-      id: '/_authenticated/admin/attributes/'
-      path: '/attributes'
-      fullPath: '/admin/attributes/'
-      preLoaderRoute: typeof AuthenticatedAdminAttributesIndexRouteImport
+    '/_authenticated/admin/sales': {
+      id: '/_authenticated/admin/sales'
+      path: '/sales'
+      fullPath: '/admin/sales'
+      preLoaderRoute: typeof AuthenticatedAdminSalesRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/_authenticated/admin/attributes/new': {
-      id: '/_authenticated/admin/attributes/new'
-      path: '/attributes/new'
-      fullPath: '/admin/attributes/new'
-      preLoaderRoute: typeof AuthenticatedAdminAttributesNewRouteImport
+    '/_authenticated/admin/pos': {
+      id: '/_authenticated/admin/pos'
+      path: '/pos'
+      fullPath: '/admin/pos'
+      preLoaderRoute: typeof AuthenticatedAdminPosRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/_authenticated/admin/brands/': {
-      id: '/_authenticated/admin/brands/'
-      path: '/brands'
-      fullPath: '/admin/brands/'
-      preLoaderRoute: typeof AuthenticatedAdminBrandsIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/brands/new': {
-      id: '/_authenticated/admin/brands/new'
-      path: '/brands/new'
-      fullPath: '/admin/brands/new'
-      preLoaderRoute: typeof AuthenticatedAdminBrandsNewRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/categories/': {
-      id: '/_authenticated/admin/categories/'
-      path: '/categories'
-      fullPath: '/admin/categories/'
-      preLoaderRoute: typeof AuthenticatedAdminCategoriesIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/categories/new': {
-      id: '/_authenticated/admin/categories/new'
-      path: '/categories/new'
-      fullPath: '/admin/categories/new'
-      preLoaderRoute: typeof AuthenticatedAdminCategoriesNewRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/products/': {
-      id: '/_authenticated/admin/products/'
-      path: '/products'
-      fullPath: '/admin/products/'
-      preLoaderRoute: typeof AuthenticatedAdminProductsIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/products/new': {
-      id: '/_authenticated/admin/products/new'
-      path: '/products/new'
-      fullPath: '/admin/products/new'
-      preLoaderRoute: typeof AuthenticatedAdminProductsNewRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/purchase-returns/': {
-      id: '/_authenticated/admin/purchase-returns/'
-      path: '/purchase-returns'
-      fullPath: '/admin/purchase-returns/'
-      preLoaderRoute: typeof AuthenticatedAdminPurchaseReturnsIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/purchase-returns/$id': {
-      id: '/_authenticated/admin/purchase-returns/$id'
-      path: '/purchase-returns/$id'
-      fullPath: '/admin/purchase-returns/$id'
-      preLoaderRoute: typeof AuthenticatedAdminPurchaseReturnsIdRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/purchase-returns/new': {
-      id: '/_authenticated/admin/purchase-returns/new'
-      path: '/purchase-returns/new'
-      fullPath: '/admin/purchase-returns/new'
-      preLoaderRoute: typeof AuthenticatedAdminPurchaseReturnsNewRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/purchases/': {
-      id: '/_authenticated/admin/purchases/'
-      path: '/purchases'
-      fullPath: '/admin/purchases/'
-      preLoaderRoute: typeof AuthenticatedAdminPurchasesIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/purchases/$id': {
-      id: '/_authenticated/admin/purchases/$id'
-      path: '/purchases/$id'
-      fullPath: '/admin/purchases/$id'
-      preLoaderRoute: typeof AuthenticatedAdminPurchasesIdRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/purchases/new': {
-      id: '/_authenticated/admin/purchases/new'
-      path: '/purchases/new'
-      fullPath: '/admin/purchases/new'
-      preLoaderRoute: typeof AuthenticatedAdminPurchasesNewRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/sales-returns/': {
-      id: '/_authenticated/admin/sales-returns/'
-      path: '/sales-returns'
-      fullPath: '/admin/sales-returns/'
-      preLoaderRoute: typeof AuthenticatedAdminSalesReturnsIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/sales-returns/new': {
-      id: '/_authenticated/admin/sales-returns/new'
-      path: '/sales-returns/new'
-      fullPath: '/admin/sales-returns/new'
-      preLoaderRoute: typeof AuthenticatedAdminSalesReturnsNewRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/sales/$id': {
-      id: '/_authenticated/admin/sales/$id'
-      path: '/$id'
-      fullPath: '/admin/sales/$id'
-      preLoaderRoute: typeof AuthenticatedAdminSalesIdRouteImport
-      parentRoute: typeof AuthenticatedAdminSalesRoute
-    }
-    '/_authenticated/admin/stock-adjustments/': {
-      id: '/_authenticated/admin/stock-adjustments/'
-      path: '/stock-adjustments'
-      fullPath: '/admin/stock-adjustments/'
-      preLoaderRoute: typeof AuthenticatedAdminStockAdjustmentsIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/subcategories/': {
-      id: '/_authenticated/admin/subcategories/'
-      path: '/subcategories'
-      fullPath: '/admin/subcategories/'
-      preLoaderRoute: typeof AuthenticatedAdminSubcategoriesIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/subcategories/new': {
-      id: '/_authenticated/admin/subcategories/new'
-      path: '/subcategories/new'
-      fullPath: '/admin/subcategories/new'
-      preLoaderRoute: typeof AuthenticatedAdminSubcategoriesNewRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/suppliers/': {
-      id: '/_authenticated/admin/suppliers/'
-      path: '/suppliers'
-      fullPath: '/admin/suppliers/'
-      preLoaderRoute: typeof AuthenticatedAdminSuppliersIndexRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/suppliers/new': {
-      id: '/_authenticated/admin/suppliers/new'
-      path: '/suppliers/new'
-      fullPath: '/admin/suppliers/new'
-      preLoaderRoute: typeof AuthenticatedAdminSuppliersNewRouteImport
+    '/_authenticated/admin/orders': {
+      id: '/_authenticated/admin/orders'
+      path: '/orders'
+      fullPath: '/admin/orders'
+      preLoaderRoute: typeof AuthenticatedAdminOrdersRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/units/': {
@@ -1001,6 +847,76 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminUnitsIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/suppliers/': {
+      id: '/_authenticated/admin/suppliers/'
+      path: '/suppliers'
+      fullPath: '/admin/suppliers/'
+      preLoaderRoute: typeof AuthenticatedAdminSuppliersIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/subcategories/': {
+      id: '/_authenticated/admin/subcategories/'
+      path: '/subcategories'
+      fullPath: '/admin/subcategories/'
+      preLoaderRoute: typeof AuthenticatedAdminSubcategoriesIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/stock-adjustments/': {
+      id: '/_authenticated/admin/stock-adjustments/'
+      path: '/stock-adjustments'
+      fullPath: '/admin/stock-adjustments/'
+      preLoaderRoute: typeof AuthenticatedAdminStockAdjustmentsIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/sales-returns/': {
+      id: '/_authenticated/admin/sales-returns/'
+      path: '/sales-returns'
+      fullPath: '/admin/sales-returns/'
+      preLoaderRoute: typeof AuthenticatedAdminSalesReturnsIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/purchases/': {
+      id: '/_authenticated/admin/purchases/'
+      path: '/purchases'
+      fullPath: '/admin/purchases/'
+      preLoaderRoute: typeof AuthenticatedAdminPurchasesIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/purchase-returns/': {
+      id: '/_authenticated/admin/purchase-returns/'
+      path: '/purchase-returns'
+      fullPath: '/admin/purchase-returns/'
+      preLoaderRoute: typeof AuthenticatedAdminPurchaseReturnsIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/products/': {
+      id: '/_authenticated/admin/products/'
+      path: '/products'
+      fullPath: '/admin/products/'
+      preLoaderRoute: typeof AuthenticatedAdminProductsIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/categories/': {
+      id: '/_authenticated/admin/categories/'
+      path: '/categories'
+      fullPath: '/admin/categories/'
+      preLoaderRoute: typeof AuthenticatedAdminCategoriesIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/brands/': {
+      id: '/_authenticated/admin/brands/'
+      path: '/brands'
+      fullPath: '/admin/brands/'
+      preLoaderRoute: typeof AuthenticatedAdminBrandsIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/attributes/': {
+      id: '/_authenticated/admin/attributes/'
+      path: '/attributes'
+      fullPath: '/admin/attributes/'
+      preLoaderRoute: typeof AuthenticatedAdminAttributesIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/units/new': {
       id: '/_authenticated/admin/units/new'
       path: '/units/new'
@@ -1008,39 +924,95 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminUnitsNewRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/_authenticated/admin/attributes/$id/edit': {
-      id: '/_authenticated/admin/attributes/$id/edit'
-      path: '/attributes/$id/edit'
-      fullPath: '/admin/attributes/$id/edit'
-      preLoaderRoute: typeof AuthenticatedAdminAttributesIdEditRouteImport
+    '/_authenticated/admin/suppliers/new': {
+      id: '/_authenticated/admin/suppliers/new'
+      path: '/suppliers/new'
+      fullPath: '/admin/suppliers/new'
+      preLoaderRoute: typeof AuthenticatedAdminSuppliersNewRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/_authenticated/admin/brands/$id/edit': {
-      id: '/_authenticated/admin/brands/$id/edit'
-      path: '/brands/$id/edit'
-      fullPath: '/admin/brands/$id/edit'
-      preLoaderRoute: typeof AuthenticatedAdminBrandsIdEditRouteImport
+    '/_authenticated/admin/subcategories/new': {
+      id: '/_authenticated/admin/subcategories/new'
+      path: '/subcategories/new'
+      fullPath: '/admin/subcategories/new'
+      preLoaderRoute: typeof AuthenticatedAdminSubcategoriesNewRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/_authenticated/admin/categories/$id/edit': {
-      id: '/_authenticated/admin/categories/$id/edit'
-      path: '/categories/$id/edit'
-      fullPath: '/admin/categories/$id/edit'
-      preLoaderRoute: typeof AuthenticatedAdminCategoriesIdEditRouteImport
+    '/_authenticated/admin/sales/$id': {
+      id: '/_authenticated/admin/sales/$id'
+      path: '/$id'
+      fullPath: '/admin/sales/$id'
+      preLoaderRoute: typeof AuthenticatedAdminSalesIdRouteImport
+      parentRoute: typeof AuthenticatedAdminSalesRoute
+    }
+    '/_authenticated/admin/sales-returns/new': {
+      id: '/_authenticated/admin/sales-returns/new'
+      path: '/sales-returns/new'
+      fullPath: '/admin/sales-returns/new'
+      preLoaderRoute: typeof AuthenticatedAdminSalesReturnsNewRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/_authenticated/admin/products/$id/edit': {
-      id: '/_authenticated/admin/products/$id/edit'
-      path: '/products/$id/edit'
-      fullPath: '/admin/products/$id/edit'
-      preLoaderRoute: typeof AuthenticatedAdminProductsIdEditRouteImport
+    '/_authenticated/admin/purchases/new': {
+      id: '/_authenticated/admin/purchases/new'
+      path: '/purchases/new'
+      fullPath: '/admin/purchases/new'
+      preLoaderRoute: typeof AuthenticatedAdminPurchasesNewRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/_authenticated/admin/subcategories/$id/edit': {
-      id: '/_authenticated/admin/subcategories/$id/edit'
-      path: '/subcategories/$id/edit'
-      fullPath: '/admin/subcategories/$id/edit'
-      preLoaderRoute: typeof AuthenticatedAdminSubcategoriesIdEditRouteImport
+    '/_authenticated/admin/purchases/$id': {
+      id: '/_authenticated/admin/purchases/$id'
+      path: '/purchases/$id'
+      fullPath: '/admin/purchases/$id'
+      preLoaderRoute: typeof AuthenticatedAdminPurchasesIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/purchase-returns/new': {
+      id: '/_authenticated/admin/purchase-returns/new'
+      path: '/purchase-returns/new'
+      fullPath: '/admin/purchase-returns/new'
+      preLoaderRoute: typeof AuthenticatedAdminPurchaseReturnsNewRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/purchase-returns/$id': {
+      id: '/_authenticated/admin/purchase-returns/$id'
+      path: '/purchase-returns/$id'
+      fullPath: '/admin/purchase-returns/$id'
+      preLoaderRoute: typeof AuthenticatedAdminPurchaseReturnsIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/products/new': {
+      id: '/_authenticated/admin/products/new'
+      path: '/products/new'
+      fullPath: '/admin/products/new'
+      preLoaderRoute: typeof AuthenticatedAdminProductsNewRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/categories/new': {
+      id: '/_authenticated/admin/categories/new'
+      path: '/categories/new'
+      fullPath: '/admin/categories/new'
+      preLoaderRoute: typeof AuthenticatedAdminCategoriesNewRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/brands/new': {
+      id: '/_authenticated/admin/brands/new'
+      path: '/brands/new'
+      fullPath: '/admin/brands/new'
+      preLoaderRoute: typeof AuthenticatedAdminBrandsNewRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/attributes/new': {
+      id: '/_authenticated/admin/attributes/new'
+      path: '/attributes/new'
+      fullPath: '/admin/attributes/new'
+      preLoaderRoute: typeof AuthenticatedAdminAttributesNewRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/units/$id/edit': {
+      id: '/_authenticated/admin/units/$id/edit'
+      path: '/units/$id/edit'
+      fullPath: '/admin/units/$id/edit'
+      preLoaderRoute: typeof AuthenticatedAdminUnitsIdEditRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/suppliers/$id/edit': {
@@ -1050,11 +1022,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminSuppliersIdEditRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/_authenticated/admin/units/$id/edit': {
-      id: '/_authenticated/admin/units/$id/edit'
-      path: '/units/$id/edit'
-      fullPath: '/admin/units/$id/edit'
-      preLoaderRoute: typeof AuthenticatedAdminUnitsIdEditRouteImport
+    '/_authenticated/admin/subcategories/$id/edit': {
+      id: '/_authenticated/admin/subcategories/$id/edit'
+      path: '/subcategories/$id/edit'
+      fullPath: '/admin/subcategories/$id/edit'
+      preLoaderRoute: typeof AuthenticatedAdminSubcategoriesIdEditRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/products/$id/edit': {
+      id: '/_authenticated/admin/products/$id/edit'
+      path: '/products/$id/edit'
+      fullPath: '/admin/products/$id/edit'
+      preLoaderRoute: typeof AuthenticatedAdminProductsIdEditRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/categories/$id/edit': {
+      id: '/_authenticated/admin/categories/$id/edit'
+      path: '/categories/$id/edit'
+      fullPath: '/admin/categories/$id/edit'
+      preLoaderRoute: typeof AuthenticatedAdminCategoriesIdEditRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/brands/$id/edit': {
+      id: '/_authenticated/admin/brands/$id/edit'
+      path: '/brands/$id/edit'
+      fullPath: '/admin/brands/$id/edit'
+      preLoaderRoute: typeof AuthenticatedAdminBrandsIdEditRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/attributes/$id/edit': {
+      id: '/_authenticated/admin/attributes/$id/edit'
+      path: '/attributes/$id/edit'
+      fullPath: '/admin/attributes/$id/edit'
+      preLoaderRoute: typeof AuthenticatedAdminAttributesIdEditRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
   }

@@ -1,8 +1,6 @@
 // Server functions for products (public read, admin CRUD).
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { createClient } from "@supabase/supabase-js";
-import type { Database } from "@/integrations/supabase/types";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 const variationInput = z.object({
@@ -53,14 +51,6 @@ const productInput = z.object({
   seo_keywords: z.array(z.string()).default([]),
   variations: z.array(variationInput).default([]),
 });
-
-function publicClient() {
-  return createClient<Database>(
-    process.env.SUPABASE_URL!,
-    process.env.SUPABASE_PUBLISHABLE_KEY!,
-    { auth: { storage: undefined, persistSession: false, autoRefreshToken: false } },
-  );
-}
 
 export const listProducts = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])

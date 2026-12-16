@@ -1,16 +1,7 @@
-import { createClient } from "@supabase/supabase-js";
-import type { Database } from "@/integrations/supabase/types";
+import { createSupabasePublicServerClient as publicClient } from "@/integrations/supabase/public.server";
 import { mapPosSearchRows } from "./pos-search";
 
 type AdminContext = { supabase: any; userId: string };
-
-function publicClient() {
-  return createClient<Database>(
-    process.env.SUPABASE_URL!,
-    process.env.SUPABASE_PUBLISHABLE_KEY!,
-    { auth: { storage: undefined, persistSession: false, autoRefreshToken: false } },
-  );
-}
 
 export async function assertAdmin(context: AdminContext) {
   const { data, error } = await context.supabase
