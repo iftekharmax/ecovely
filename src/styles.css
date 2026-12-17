@@ -63,7 +63,7 @@
 
 :root {
   --radius: 0.75rem;
-  --background: oklch(0.995 0.005 120);
+  --background: #F7F7F8;
   --foreground: oklch(0.2 0.03 150);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.2 0.03 150);
@@ -137,6 +137,30 @@
 @layer base {
   * {
     border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-color: #f53d2d #f1f1f3;
+    scrollbar-width: thin;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f1f3;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #f53d2d 0%, #ff6b3d 100%);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #e02d1d;
   }
 
   body {
